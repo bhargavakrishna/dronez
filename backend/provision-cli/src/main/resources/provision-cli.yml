@@ -1,0 +1,6 @@
+spring.main.banner-mode: "off"
+logging.level.root: warn
+dronez:
+  database:
+    url: ${DATABASE_URL:}
+    admin-url: ${DATABASE_ADMIN_URL:}

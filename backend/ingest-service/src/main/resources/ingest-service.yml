@@ -1,0 +1,24 @@
+spring:
+  application.name: ingest-service
+  threads.virtual.enabled: true
+server:
+  address: ${INGEST_HOST:127.0.0.1}
+  port: ${INGEST_PORT:8791}
+  shutdown: graceful
+management:
+  server:
+    address: ${MANAGEMENT_HOST:127.0.0.1}
+    port: ${INGEST_MANAGEMENT_PORT:9791}
+  endpoints.web.exposure.include: health,prometheus
+  endpoint.health.probes.enabled: true
+dronez:
+  redis-url: ${REDIS_URL:redis://127.0.0.1:6380}
+  database:
+    url: ${DATABASE_URL:}
+    admin-url: ${DATABASE_ADMIN_URL:}
+  ingest:
+    # Reverse proxies in front. Only the X-Forwarded-For entries they add are believed.
+    proxy-hops: ${SERVER_PROXY_HOPS:0}
+    max-drones: ${INGEST_MAX_DRONES:500}
+    # One picture this often goes to the face workers
+    face-sample-ms: ${FACE_SAMPLE_MS:600}

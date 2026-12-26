@@ -1,0 +1,26 @@
+Core UI/UX Modules for AI Swarms
+
+The interface must prioritize spatial awareness and management-by-exception.
+• 3D Volumetric Viewport (Digital Twin). A 2D map is insufficient when drones operate at staggered altitudes. Use a 3D engine (CesiumJS, Deck.gl, or Unity) to render real-time 3D positions, altitude stems, inter-drone communication links, and shared obstacle/LiDAR voxel maps.
+• AI Behavior & Formation Palette. Replace waypoint-by-waypoint plotting with high-level tactical primitives:
+	• Formations: V-shape, grid, perimeter ring, or dynamic dispersion.
+	• Autonomous Behaviors: Area search, target tracking, perimeter patrol, or relay chaining.
+	• Constraint Sliders: Real-time parameters for minimum separation distance, max swarm velocity, and aggressiveness of obstacle avoidance.
+• Exception-Based Alert Queue. Hide nominal telemetry behind a single "Swarm Health" aggregate score. Surface individual drones only when an anomaly occurs (e.g., low battery, GPS drift, motor degradation, or AI target detection), offering one-click resolution prompts like "Auto-swap unit #14 with reserve."
+• AI Explainability (XAI) Overlays. Operators lose trust if the swarm moves unexpectedly. Render visual intent vectors on the map—such as projected trajectories, bounding boxes for AI-detected objects, and heatmap overlays showing searched vs. unsearched zones.
+
+3. Recommended Tech Stack for Swarm GCS
+
+
+Layer	Recommended Technologies	Rationale
+Frontend / 3D Canvas	React + TypeScript + CesiumJS / Three.js	Handles complex state trees alongside GPU-accelerated 3D geospatial rendering for 100+ entities.
+State & Data Ingestion	WebSockets / gRPC-Web + Zustand or Redux	Decouples high-frequency incoming state arrays from UI re-renders using throttled selector hooks.
+Robotics Middleware	ROS 2 (with rosbridge) or MAVSDK	Industry standard for multi-agent autonomy, decentralized path planning, and AI perception pipelines.
+Simulation & Testing	PX4 + Gazebo / AirSim / Isaac Sim	Essential for stress-testing UI performance and human-swarm interaction with 20+ virtual agents before field flights.
+
+
+4. Swarm Safety & Control Architecture
+
+• Hierarchical Override Controls. Provide three distinct command scopes: Global (Emergency Land/RTH for the entire fleet), Sub-Group (reassigning a specific sector team), and Individual (pulling a single malfunctioning drone out of formation for manual takeover).
+• Graceful Degradation States. Visually distinguish between Autonomous Mode (drones executing edge AI without GCS link) and Link-Lost Failsafe (drones returning home due to lost comms). In a true AI swarm, losing the GCS connection should allow the swarm to complete its mission autonomously rather than aborting immediately.:1
+

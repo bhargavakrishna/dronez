@@ -1,0 +1,35 @@
+{
+  "name": "@dronez/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env --env-file-if-exists=.env src/index.ts",
+    "start": "tsx --env-file-if-exists=../../.env --env-file-if-exists=.env src/index.ts",
+    "models": "tsx src/faces/downloadModels.ts",
+    "provision": "tsx --env-file-if-exists=../../.env --env-file-if-exists=.env src/provision/cli.ts",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc -p tsconfig.json",
+    "sample": "tsx src/provision/sample.ts"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2"
+  },
+  "dependencies": {
+    "@dronez/contract": "^0.1.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-pgvector": "^0.2.0",
+    "@fastify/rate-limit": "^11.3.1",
+    "fastify": "^5.12.10",
+    "ioredis": "^6.2.0",
+    "onnxruntime-node": "^1.31.1",
+    "pg": "^8.23.1",
+    "pgvector": "^0.2.1",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  }
+}

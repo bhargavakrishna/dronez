@@ -1,0 +1,12 @@
+{
+  "ground": [
+    { "label": "crop disease patch", "sensor": "multispectral", "severity": "warning", "sizeM": 15, "visibility": 0.8, "attributes": { "ndvi": 0.31 } },
+    { "label": "gas leak", "sensor": "thermal", "severity": "critical", "sizeM": 8, "visibility": 0.75, "attributes": { "ppm": 840 } },
+    { "label": "stray livestock", "sensor": "eo", "severity": "info", "sizeM": 2, "speedMps": 0.8, "visibility": 0.9 },
+    { "label": "unauthorised drone", "sensor": "rf", "severity": "critical", "sizeM": 1, "speedMps": 6, "visibility": 0.7 }
+  ],
+  "internal": [
+    { "label": "motor current spike", "sensor": "esc", "severity": "warning", "durationS": [5, 20], "confidence": [0.6, 0.95], "ranges": { "amps": [28, 45] } },
+    { "label": "camera lens obstruction", "sensor": "vision", "severity": "info", "durationS": [10, 40], "confidence": [0.5, 0.9] }
+  ]
+}

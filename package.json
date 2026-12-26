@@ -1,0 +1,33 @@
+{
+  "name": "dronez",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,drone,web -c cyan,yellow,magenta \"npm run backend\" \"AGENT_SERVER_URL=ws://127.0.0.1:8791/ingest npm run agent -w @dronez/sim\" \"npm run dev -w @dronez/web\"",
+    "test": "npm run test --workspaces --if-present",
+    "coverage": "npm run coverage --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build -w @dronez/web",
+    "dev:sim": "VITE_PROXY_TARGET=http://127.0.0.1:8787 concurrently -k -n sim,web -c cyan,magenta \"npm run dev -w @dronez/sim\" \"npm run dev -w @dronez/web\"",
+    "dev:sample": "concurrently -k -n server,drone,web -c cyan,yellow,magenta \"npm run backend\" \"npm run sample -w @dronez/server && AGENT_VIDEO=../server/sample/sample.mp4 AGENT_SERVER_URL=ws://127.0.0.1:8791/ingest npm run agent -w @dronez/sim\" \"npm run dev -w @dronez/web\"",
+    "backend": "bash backend/dev.sh",
+    "test:backend": "cd backend && ./gradlew test",
+    "provision": "java -jar backend/provision-cli/build/libs/provision-cli.jar",
+    "dev:node": "concurrently -k -n server,drone,web -c cyan,yellow,magenta \"npm run dev -w @dronez/server\" \"npm run agent -w @dronez/sim\" \"npm run dev -w @dronez/web\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

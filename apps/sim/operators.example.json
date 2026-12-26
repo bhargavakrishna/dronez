@@ -1,0 +1,20 @@
+[
+  {
+    "username": "operator",
+    "displayName": "Demo Operator",
+    "role": "operator",
+    "passwordHash": "scrypt:16384:8:1:e7658r6SlOAOppGtxRnWZQ==:6v9Cs0OrXEwSuQ3GfJo39SSCv/flH/qlsmOerIY6CEc="
+  },
+  {
+    "username": "viewer",
+    "displayName": "Demo Viewer",
+    "role": "viewer",
+    "passwordHash": "scrypt:16384:8:1:NKIPfZIOBlgD3DAx1eNTkw==:rgsm0ZaiXFM/tbsZdnpch+OxU08RGTh8pKwJVMwpC3E="
+  },
+  {
+    "username": "admin",
+    "displayName": "Demo Admin",
+    "role": "admin",
+    "passwordHash": "scrypt:16384:8:1:7LGsRsrfABSr/sREYNzAaA==:mAp65dSyc6Kw6h0IwZIwySujNrvrFyJeRzstwC3Pl5g="
+  }
+]

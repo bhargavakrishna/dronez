@@ -1,0 +1,30 @@
+spring:
+  application.name: face-service
+  threads.virtual.enabled: true
+# Nothing to serve but health and metrics
+server:
+  address: ${MANAGEMENT_HOST:127.0.0.1}
+  port: ${FACE_MANAGEMENT_PORT:9792}
+management:
+  endpoints.web.exposure.include: health,prometheus
+  endpoint.health.probes.enabled: true
+dronez:
+  redis-url: ${REDIS_URL:redis://127.0.0.1:6380}
+  database:
+    url: ${DATABASE_URL:}
+    admin-url: ${DATABASE_ADMIN_URL:}
+  faces:
+    models-dir: ${FACE_MODELS_DIR:models}
+    # Likeness needed, averaged over the agreeing looks. Test with your own camera before changing it.
+    threshold: ${FACE_MATCH_THRESHOLD:0.45}
+    # Lower finds people further away but is less certain and uses several times more processor.
+    min-pixels: ${FACE_MIN_PIXELS:32}
+    # Drones one worker takes at most
+    max-drones: ${FACE_MAX_DRONES:20}
+    # 0 = one per processor
+    parallelism: ${FACE_PARALLELISM:0}
+  open-router:
+    # Optional picture check after an alert. OPENROUTER_KEY is a shorter name for the same key.
+    api-key: ${OPENROUTER_API_KEY:${OPENROUTER_KEY:}}
+    model: ${OPENROUTER_MODEL:mistralai/mistral-5-flash}
+    base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api/v1}

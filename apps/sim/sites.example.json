@@ -1,0 +1,28 @@
+[
+  {
+    "id": "chennai-dc2",
+    "name": "Chennai Distribution Centre 2",
+    "description": "Night-shift warehouse security, cold-store aisles included.",
+    "lat": 13.0827,
+    "lon": 80.2707,
+    "mission": "warehouse-security",
+    "activeDrones": 6,
+    "cruiseAltM": 15
+  },
+  {
+    "id": "mysuru-farm",
+    "name": "Mysuru Agri Estate",
+    "description": "Crop health survey with custom anomaly types.",
+    "lat": 12.2958,
+    "lon": 76.6394,
+    "mission": "general",
+    "formation": "grid",
+    "catalog": {
+      "ground": [
+        { "label": "crop disease patch", "sensor": "multispectral", "severity": "warning", "sizeM": 15, "attributes": { "ndvi": 0.31 } },
+        { "label": "irrigation leak", "sensor": "thermal", "severity": "warning", "sizeM": 6 },
+        { "label": "stray livestock", "sensor": "eo", "severity": "info", "sizeM": 2, "speedMps": 0.8 }
+      ]
+    }
+  }
+]

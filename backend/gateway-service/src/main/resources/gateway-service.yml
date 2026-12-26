@@ -1,0 +1,30 @@
+spring:
+  application.name: gateway-service
+  threads.virtual.enabled: true
+server:
+  address: ${SERVER_HOST:127.0.0.1}
+  port: ${SERVER_PORT:8790}
+  shutdown: graceful
+management:
+  server:
+    address: ${MANAGEMENT_HOST:127.0.0.1}
+    port: ${GATEWAY_MANAGEMENT_PORT:9790}
+  endpoints.web.exposure.include: health,prometheus
+  endpoint.health.probes.enabled: true
+dronez:
+  redis-url: ${REDIS_URL:redis://127.0.0.1:6380}
+  database:
+    url: ${DATABASE_URL:}
+    admin-url: ${DATABASE_ADMIN_URL:}
+  gateway:
+    # Addresses the console is opened from, comma separated
+    allowed-origins: ${SERVER_ALLOWED_ORIGINS:http://localhost:5180,http://127.0.0.1:5180}
+    # Reverse proxies in front. Only the X-Forwarded-For entries they add are believed.
+    proxy-hops: ${SERVER_PROXY_HOPS:0}
+    session-ttl: ${SERVER_SESSION_TTL_MIN:720}m
+  faces:
+    # Needed here to check watchlist photos and to look for a person in a recorded video
+    models-dir: ${FACE_MODELS_DIR:models}
+    # The same values as face-service, so a recorded video is judged like a live one
+    threshold: ${FACE_MATCH_THRESHOLD:0.45}
+    min-pixels: ${FACE_MIN_PIXELS:32}
